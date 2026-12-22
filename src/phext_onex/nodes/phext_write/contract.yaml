@@ -1,0 +1,29 @@
+name: phext_write
+node_type: EFFECT_GENERIC
+contract_version: {major: 1, minor: 0, patch: 0}
+node_version: {major: 0, minor: 1, patch: 0}
+input_model: phext_onex.nodes.phext_write.models.model_phext_write_input.ModelPhextWriteInput
+output_model: phext_onex.nodes.phext_write.models.model_phext_write_output.ModelPhextWriteOutput
+handler:
+  module: phext_onex.nodes.phext_write.handlers.handler_phext_write
+  class: HandlerPhextWrite
+  input_model: phext_onex.nodes.phext_write.models.model_phext_write_input.ModelPhextWriteInput
+handler_routing:
+  default_handler: phext_onex.nodes.phext_write.handlers.handler_phext_write:HandlerPhextWrite
+terminal_event: onex.evt.phext_onex.phext_write-completed.v1
+event_bus:
+  subscribe_topics:
+    - onex.cmd.phext_onex.phext_write-requested.v1
+  publish_topics:
+    - onex.evt.phext_onex.phext_write-completed.v1
+descriptor:
+  node_archetype: effect
+  purity: impure
+  runtime_profiles: [effects]
+  idempotent: false
+  timeout_ms: 30000
+required_env:
+  - name: PHEXT_SQ_URL
+    description: Base URL of the SQ server; no default
+handler_dependencies:
+  - phext_onex.protocols.protocol_scroll_sink.ProtocolScrollSink

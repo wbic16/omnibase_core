@@ -186,6 +186,8 @@ python_version = "omnibase_core.doctor.checks.check_python_version:CheckPythonVe
 js_runtime = "omnibase_core.doctor.checks.check_js_runtime:CheckJsRuntime"
 
 [project.entry-points."onex.nodes"]
+phext_read = "phext_onex.nodes.phext_read"
+phext_write = "phext_onex.nodes.phext_write"
 node_compliance_evidence_effect = "omnibase_core.nodes.node_compliance_evidence_effect"
 node_compliance_orchestrator = "omnibase_core.nodes.node_compliance_orchestrator"
 node_compliance_report_reducer = "omnibase_core.nodes.node_compliance_report_reducer"
@@ -285,7 +287,7 @@ git_describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--abb
 cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/omnibase_core"]
+packages = ["src/omnibase_core", "src/phext_onex"]
 
 # OMN-18033: the gitignore-baseline spec is repo-root governance data, but the
 # validator that reads it is propagated to downstream repos and runs there from
@@ -301,6 +303,7 @@ packages = ["src/omnibase_core"]
 artifacts = [
     "src/omnibase_core/**/*.yaml",
     "src/omnibase_core/feature_flags/feature_flag_catalog.json",
+    "src/phext_onex/**/*.yaml",
 ]
 
 [tool.ruff]

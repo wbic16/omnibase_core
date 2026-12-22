@@ -1,0 +1,29 @@
+name: phext_read
+node_type: EFFECT_GENERIC
+contract_version: {major: 1, minor: 0, patch: 0}
+node_version: {major: 0, minor: 1, patch: 0}
+input_model: phext_onex.nodes.phext_read.models.model_phext_read_input.ModelPhextReadInput
+output_model: phext_onex.nodes.phext_read.models.model_phext_read_output.ModelPhextReadOutput
+handler:
+  module: phext_onex.nodes.phext_read.handlers.handler_phext_read
+  class: HandlerPhextRead
+  input_model: phext_onex.nodes.phext_read.models.model_phext_read_input.ModelPhextReadInput
+handler_routing:
+  default_handler: phext_onex.nodes.phext_read.handlers.handler_phext_read:HandlerPhextRead
+terminal_event: onex.evt.phext_onex.phext_read-completed.v1
+event_bus:
+  subscribe_topics:
+    - onex.cmd.phext_onex.phext_read-requested.v1
+  publish_topics:
+    - onex.evt.phext_onex.phext_read-completed.v1
+descriptor:
+  node_archetype: effect
+  purity: impure
+  runtime_profiles: [effects]
+  idempotent: true
+  timeout_ms: 30000
+required_env:
+  - name: PHEXT_SQ_URL
+    description: Base URL of the SQ server; no default
+handler_dependencies:
+  - phext_onex.protocols.protocol_scroll_source.ProtocolScrollSource
